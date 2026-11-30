@@ -291,9 +291,9 @@ main section{padding-block:48px 82px}
 #routineReminders>:first-child{grid-column:auto}
 .reminder-control{min-width:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
 .reminder-control input{width:78px}
-.account-profile{padding:20px}
+.account-profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:20px}
 .account-profile p{overflow-wrap:anywhere}
-.account-profile .btn{width:100%}
+.account-profile .btn{grid-column:1/-1;width:100%}
 .settings-list{padding:20px}
 .modal{align-items:flex-end;padding:12px}
 .modal .card{width:100%;max-height:calc(100dvh - 24px);padding:20px;border-radius:20px 20px 12px 12px}
@@ -361,8 +361,8 @@ main section{padding-block:62px 100px}
 #routineReminders>:first-child{grid-column:1/-1}
 .reminder-control{gap:12px}
 .reminder-control input{width:88px}
-.account-profile{padding:28px}
-.account-profile .btn{width:auto}
+.account-profile{grid-template-columns:auto 1fr auto;padding:28px}
+.account-profile .btn{grid-column:auto;width:auto}
 .settings-list{padding:28px}
 .modal{align-items:center;padding:20px}
 .modal .card{width:min(520px,100%);max-height:min(760px,calc(100dvh - 40px));padding:28px;border-radius:20px}
@@ -575,7 +575,8 @@ function buildDailyProgressRow(){
   const pmDone=pm.filter(s=>done['pm:'+s.n]).length;
   const iso=todayISODate();
   const j=(journeyData()[iso]||{});
-  const note=(j.notes&&String(j.notes).trim())?String(j.notes).trim():null;
+  const cn=(loadLS('skn_daily_notes',{})[iso]||'');
+  const note=(cn&&String(cn).trim())?String(cn).trim():((j.notes&&String(j.notes).trim())?String(j.notes).trim():null);
   const feel=skinFeelToday()||null;
   return {day:iso, skin_feel:feel, am_done:amDone, am_total:am.length, pm_done:pmDone, pm_total:pm.length, checkins:feel?1:0, notes:note, updated_at:new Date().toISOString()};
 }
@@ -703,9 +704,9 @@ function renderAccount(){
   const pills=[profile?.skin_type, ...(profile?.sensitivities||[])].filter(Boolean).slice(0,4);
   $('accountDisplay').innerHTML = `
   <div class="page-head"><div><p class="eyebrow">Account</p><h2 class="figma-h2">Account.</h2></div><p class="sub">Manage your profile, preferences and account settings.</p></div>
-  <div class="card account-profile" style="margin-top:22px"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start"><div style="display:flex;gap:16px;align-items:center"><span style="width:72px;height:72px;border-radius:50%;background:var(--lime);color:#0A0B0A;display:grid;place-items:center;font-weight:900;font-size:24px;flex-shrink:0">${esc(initials)}</span><div><b style="font-size:24px">${esc(user.name||'')}</b><p class="small" style="margin:0">${esc(user.email||'')}</p><p class="small" style="margin:4px 0 0">SKN ID: ${code}</p><p class="small" style="margin:6px 0 0"><span class="chip lime">${esc(badge)}</span></p></div></div><button class="btn btn-lime" onclick="accountEdit=true; renderAccount()">Edit details</button></div>
-  ${accountEdit?`<div style="margin-top:14px"><label>Display name</label><input id="accountNameEdit" value="${esc(user.name||'')}"><button class="btn btn-lime" style="margin-top:10px" onclick="saveAccountName()">Save name</button></div>`:''}
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${pills.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<button class="btn btn-ghost" style="padding:6px 12px;min-height:0" onclick="show('myskin')">View full profile →</button></div></div>
+  <div class="card account-profile" style="margin-top:22px"><span style="width:72px;height:72px;border-radius:50%;background:var(--lime);color:#0A0B0A;display:grid;place-items:center;font-weight:900;font-size:24px;flex-shrink:0">${esc(initials)}</span><div style="min-width:0"><b style="font-size:24px">${esc(user.name||'')}</b><p class="small" style="margin:0">${esc(user.email||'')}</p><p class="small" style="margin:4px 0 0">SKN ID: ${code}</p><p class="small" style="margin:6px 0 0"><span class="chip lime">${esc(badge)}</span></p></div><button class="btn btn-lime" onclick="accountEdit=true; renderAccount()">Edit details</button>
+  ${accountEdit?`<div style="grid-column:1/-1"><label>Display name</label><input id="accountNameEdit" value="${esc(user.name||'')}"><button class="btn btn-lime" style="margin-top:10px" onclick="saveAccountName()">Save name</button></div>`:''}
+  <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">${pills.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<button class="btn btn-ghost" style="padding:6px 12px;min-height:0" onclick="show('myskin')">View full profile →</button></div></div>
   <div class="card settings-list" style="margin-top:18px"><b style="font-size:20px">Preferences</b>
   <div class="toggle-row"><div><b>Routine reminders</b><p class="small" style="margin:0">Morning and evening notifications</p></div><button class="switch ${prefs.emails?'on':''}" onclick="togglePref('emails')" aria-label="Routine reminders"></button></div>
   <div class="toggle-row"><div><b>Helpful emails</b><p class="small" style="margin:0">Occasional skincare and product updates</p></div><button class="switch ${prefs.updates?'on':''}" onclick="togglePref('updates')" aria-label="Helpful emails"></button></div></div>
@@ -720,7 +721,7 @@ function renderAccount(){
   <div class="toggle-row"><div><b>Skin quiz</b><p class="small" style="margin:0">${profile ? 'Completed' + (profile.updated ? ' on ' + esc(profile.updated) : '') : 'Not started yet'}</p></div><button class="btn btn-lime" style="padding:8px 14px;min-height:0" onclick="editProfile()">Retake</button></div>
   <p class="small" id="accountMsg"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${isAdmin?'<button class="btn btn-lime" onclick="show(\'admin\')">Open admin dashboard</button>':''}<button class="btn btn-ghost" onclick="showSignoutPopup()">Sign out</button><button class="btn btn-ghost" onclick="goReport()">SKN Report</button></div></div>
-  <div class="card" style="margin-top:18px"><b style="font-size:20px">Account</b><p class="sub">Deleting your account removes your profile and routine data. This cannot be undone.</p><button class="btn btn-ghost danger" style="border:none;padding:6px 0" onclick="goToDelete()">Delete account</button><p class="small">Sign out and Delete use the existing confirmation and verification flow — Delete archives your profile and login history first, after email + DELETE verification.</p></div>
+  <div class="card" style="margin-top:18px"><b style="font-size:20px">Delete account</b><p class="sub">Deleting your account removes your profile and routine data. This cannot be undone.</p><button class="btn btn-ghost danger" style="border:none;padding:6px 0" onclick="goToDelete()">Delete account</button><p class="small">Sign out and Delete use the existing confirmation and verification flow — Delete archives your profile and login history first, after email + DELETE verification.</p></div>
   ${profile ? '' : '<div class="card" style="margin-top:18px"><p>No SKN profile yet.</p><button class="btn btn-lime" onclick="startQuiz()">Create skin profile</button></div>'}`;
 }
 function accountMsg(m){ const el=$('accountMsg'); if(el) el.textContent=m; }
@@ -1292,7 +1293,7 @@ function renderQuestionnaire(){
     extraHtml=`<div style="margin-top:20px"><label>Anything else you’d like us to know? <span class="small">Optional</span></label><textarea placeholder="" oninput="quizTextInput(this,'q20Note')">${esc(a.q20Note||'')}</textarea></div>`;
   }
   $('quizBody').innerHTML = `
-  <div class="question-top" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span class="logo">SKN&nbsp;ID<span class="dot">●</span></span><button style="background:none;border:none;color:#F0EFE7;cursor:pointer;font-weight:700;border-bottom:1px solid #aaafa7;padding:0 0 2px" onclick="quizSaveExit()">Save &amp; exit</button></div>
+  <div class="question-top" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><button type="button" class="logo" style="background:none;border:none;padding:0" onclick="quizSaveExit()" aria-label="SKN ID home">SKN&nbsp;ID<span class="dot">●</span></button><button style="background:none;border:none;color:#F0EFE7;cursor:pointer;font-weight:700;border-bottom:1px solid #aaafa7;padding:0 0 2px" onclick="quizSaveExit()">Save &amp; exit</button></div>
   <div class="quiz-grid">
   <div class="question-aside"><p class="giant-number">${giant}</p><p class="small" style="margin-top:12px">Your answers are private. Optional questions can be skipped, and "Prefer not to say" counts as an answer.</p></div>
   <div class="question-panel">
@@ -1305,7 +1306,7 @@ function renderQuestionnaire(){
   ${optsHtml}
   ${extraHtml}
   <p class="small" id="quizMsg"></p>
-  <div class="question-actions"><button class="btn btn-ghost" ${qStep===0?'disabled':''} onclick="quizBack()">← Back</button><span class="small autosave-note">Answers save automatically</span><button class="btn btn-lime" onclick="quizNext()">${qStep<QUESTIONNAIRE.length-1?'Save & continue →':'Finish questions →'}</button></div>
+  <div class="question-actions"><button class="btn btn-ghost" onclick="quizBack()">Back</button><span class="small autosave-note">Answers save automatically</span><button class="btn btn-lime" onclick="quizNext()">${qStep<QUESTIONNAIRE.length-1?'Save & continue':'Finish questions'}</button></div>
   </div></div>`;
 }
 function deriveProfileFromAnswers(answers){
@@ -1378,17 +1379,50 @@ async function finishQuestionnaire(){
   if(user){
     await persistDerivedProfile(derived);
     await syncQuestionnaireToSupabase();
-    show('myskin');
   } else {
     save('skn_questionnaire_pending_profile', derived);
-    show('landing');
-    if($('authNote')) $('authNote').textContent='Sign in to save your profile — your questionnaire answers are saved on this device.';
-    setTimeout(showAuthModal,50);
   }
+  renderQuestionnaireComplete(derived);
 }
+// Completion screen (Figma Make / React Questionnaire.tsx): show the derived
+// profile, then Go to Home or Edit answers. The quiz view is already visible,
+// so render straight into #quizBody — do NOT call show('quiz'), which would
+// re-render the questions and clobber this screen.
+function renderQuestionnaireComplete(derived){
+  const stats=getProfileStats();
+  const sens=(derived.sensitivities||[]), goals=(derived.goals||[]), values=(derived.values||[]);
+  const skinLabel=(derived.skin_type||'').charAt(0).toUpperCase()+(derived.skin_type||'').slice(1);
+  const left=stats.remainingRequired;
+  $('quizBody').innerHTML = `
+  <p class="small">Questionnaire complete</p>
+  <h2 class="figma-h2">Your skin profile</h2>
+  <p class="sub" style="margin-top:12px">${stats.percentComplete}% complete · ${left} required question${left===1?'':'s'} left — based on your answers, here is the profile we derived. Your answers are saved.</p>
+  <div class="card" style="margin-top:24px"><p class="small" style="margin:0">Skin type</p><p style="font-family:'Archivo Black',sans-serif;font-size:30px;text-transform:uppercase;margin:6px 0 0">${esc(skinLabel)}</p><p class="small" style="margin-top:4px">${stats.percentComplete}% complete · ${left} required questions left</p></div>
+  <div class="card" style="margin-top:16px">
+  <p class="small" style="margin:0">Sensitivities</p><p style="margin:8px 0 0">${sens.length?esc(sens.join(' · ')):'None noted'}</p>
+  <p class="small" style="margin:16px 0 0">Focus</p><p style="margin:8px 0 0">${goals.length?esc(goals.join(' · ')):'Not specified'}</p>
+  <p class="small" style="margin:16px 0 0">Values &amp; budget</p><p style="margin:8px 0 0">${values.length?esc(values.join(' · ')):'Not specified'}</p>
+  <p class="small" style="margin:16px 0 0">Environment</p><p style="margin:8px 0 0">${esc(derived.environment||'')}</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-lime" onclick="quizCompleteGoHome()">Go to Home</button><button class="btn btn-ghost" onclick="quizCompleteEdit()">Edit answers</button></div>`;
+  window.scrollTo({top:0});
+}
+function quizCompleteGoHome(){
+  if(user){ show('home'); return; }
+  // Signed-out finisher: same flow as before — landing + sign-in prompt; the
+  // pending profile is applied after sign-in by applyPendingQuestionnaireProfile.
+  show('landing');
+  if($('authNote')) $('authNote').textContent='Sign in to save your profile — your questionnaire answers are saved on this device.';
+  setTimeout(showAuthModal,50);
+}
+function quizCompleteEdit(){ qStep=0; renderQuestionnaire(); }
 
 function skinFeelToday(){ const s=loadLS('skn_skin_feel',{}); return s[todayKey()]||''; }
 function setSkinFeel(v){ const s=loadLS('skn_skin_feel',{}); s[todayKey()]=v; save('skn_skin_feel', s); saveDailyProgress(); renderHome(); }
+let checkinSaved=false;
+function checkinNotes(){ const m=loadLS('skn_daily_notes',{}); const v=m[todayISODate()]; return typeof v==='string'?v:''; }
+function setCheckinNotes(v){ const m=loadLS('skn_daily_notes',{}); m[todayISODate()]=v; save('skn_daily_notes', m); }
+function saveCheckin(){ checkinSaved=true; saveDailyProgress(); renderHome(); }
 const FIGMA_IMG_HERO="https://images.unsplash.com/photo-1777450793530-99a0e7b7fc53?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900";
 const FIGMA_IMG_MOIST="https://images.unsplash.com/photo-1658751890679-ada5e8e53471?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900";
 const FIGMA_IMG_SPF="https://images.unsplash.com/photo-1586806828012-032f518d2192?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900";
@@ -1397,9 +1431,9 @@ function getProducts(){
     return adminProducts.map(row=>({id:row.id, brand:(row.brand||'').toUpperCase(), name:row.name, price:row.price||'', type:row.category||'', am:(row.am_pm==='all'||row.am_pm==='am'), pm:(row.am_pm==='all'||row.am_pm==='pm'), sensitiveFriendly:true, img:row.image_url||FIGMA_IMG_HERO, ingredients:(row.key_ingredients||'').split(',').map(x=>x.trim()).filter(Boolean), why:row.why_it_fits||row.description||'', good:row.description||'', buying_url:row.buying_url||''}));
   }
   return [
-    {id:'serum', brand:'MINIMALIST', name:'Minimalist 10% Niacinamide Face Serum', price:'₹599', type:'Treatment · 30 ml', am:true, pm:true, sensitiveFriendly:true, img:FIGMA_IMG_HERO, ingredients:['Niacinamide 10%','Zinc 1%','Fragrance-free'], why:'Niacinamide helps uneven tone and excess oil. Zinc helps control shine and the formula is free of fragrance.', buying_url:'https://www.beminimalist.co/products/niacinamide-10', good:'If you notice irritation, pause the product and keep the rest of your routine simple.'},
-    {id:'moist', brand:'RE’EQUIL', name:'Re’equil Oil Free Moisturiser', price:'₹395', type:'Moisturiser · 50 g', am:true, pm:true, sensitiveFriendly:true, img:FIGMA_IMG_MOIST, ingredients:['Ceramides','Niacinamide','Oil-free'], why:'A light, oil-free moisturiser suits combination skin and helps the barrier feel comfortable without adding shine.', buying_url:'https://www.reequil.com/product/oil-free-moisturiser', good:'Apply a pea-sized amount over damp skin. Stop if stinging lasts more than a few days.'},
-    {id:'spf', brand:'DECONSTRUCT', name:'Deconstruct Lightweight Gel Sunscreen SPF 55+', price:'₹499', type:'Sun care · 50 g', am:true, pm:false, sensitiveFriendly:true, img:FIGMA_IMG_SPF, ingredients:['SPF 55+','PA+++','No white cast'], why:'A light gel formula suits an oily T-zone and does not leave a white cast. It also helps protect uneven tone.', buying_url:'https://www.thedeconstruct.in/products/lightweight-gel-sunscreen-spf-55-pa', good:'Apply last in the morning and reapply if you spend time outdoors.'}
+    {id:'serum', brand:'MINIMALIST', name:'Minimalist 10% Niacinamide Face Serum', price:'₹599', type:'Treatment · 30 ml', am:true, pm:true, sensitiveFriendly:true, img:FIGMA_IMG_HERO, ingredients:['Niacinamide 10%','Zinc 1%','Fragrance-free'], why:'Niacinamide helps uneven tone and excess oil. Zinc helps control shine and the formula is free of fragrance.', buying_url:'https://www.beminimalist.co/products/niacinamide-10', good:'If you notice irritation, pause the product and keep the rest of your routine simple.', use:routineSteps('am')[1].sub},
+    {id:'moist', brand:'RE’EQUIL', name:'Re’equil Oil Free Moisturiser', price:'₹395', type:'Moisturiser · 50 g', am:true, pm:true, sensitiveFriendly:true, img:FIGMA_IMG_MOIST, ingredients:['Ceramides','Niacinamide','Oil-free'], why:'A light, oil-free moisturiser suits combination skin and helps the barrier feel comfortable without adding shine.', buying_url:'https://www.reequil.com/product/oil-free-moisturiser', good:'Apply a pea-sized amount over damp skin. Stop if stinging lasts more than a few days.', use:routineSteps('am')[2].sub},
+    {id:'spf', brand:'DECONSTRUCT', name:'Deconstruct Lightweight Gel Sunscreen SPF 55+', price:'₹499', type:'Sun care · 50 g', am:true, pm:false, sensitiveFriendly:true, img:FIGMA_IMG_SPF, ingredients:['SPF 55+','PA+++','No white cast'], why:'A light gel formula suits an oily T-zone and does not leave a white cast. It also helps protect uneven tone.', buying_url:'https://www.thedeconstruct.in/products/lightweight-gel-sunscreen-spf-55-pa', good:'Apply last in the morning and reapply if you spend time outdoors.', use:routineSteps('am')[3].sub}
   ];
 }
 
@@ -1412,7 +1446,7 @@ function toggleSaveProduct(id){
 function viewProduct(id){
   const pr=getProducts().find(x=>x.id===id); if(!pr) return;
   $('productTitle').textContent = pr.brand + ' — ' + pr.name;
-  $('productBody').innerHTML = `<img src="${pr.img}" alt="${esc(pr.name)}" style="width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:12px"><p><b>${esc(pr.price)}</b> · ${esc(pr.type)} · ${pr.am?'AM':''}${pr.am&&pr.pm?' + ':''}${pr.pm?'PM':''}</p>${pr.buying_url?`<p><a class="btn btn-lime" href="${esc(pr.buying_url)}" target="_blank" rel="noopener">View product →</a></p>`:''}<p class="why-rule"><b>Why it fits:</b> ${esc(pr.why)}</p><p><b>Key ingredients:</b> ${pr.ingredients.map(x=>`<span class="chip">${x}</span>`).join('')}</p>${pr.whyBullets?`<p><b>Why it fits:</b></p><ul>${pr.whyBullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${pr.useText?`<p><b>Use it in your routine:</b> ${esc(pr.useText)}</p>`:''}${pr.steps?`<p><b>Steps:</b></p><ol>${pr.steps.map(s=>`<li><b>${esc(s.label)} —</b> ${esc(s.text)}</li>`).join('')}</ol>`:''}<p class="small">⚠ ${esc(pr.good)}</p><p class="small">Sample recommendation, as in the Figma prototype — product details, claims and prices must be verified before launch. The photo is generic stock, not a branded packshot.</p>`;
+  $('productBody').innerHTML = `<img src="${pr.img}" alt="${esc(pr.name)}" style="width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:12px"><p><b>${esc(pr.price)}</b> · ${esc(pr.type)} · ${pr.am?'AM':''}${pr.am&&pr.pm?' + ':''}${pr.pm?'PM':''}</p>${pr.buying_url?`<p><a class="btn btn-lime" href="${esc(pr.buying_url)}" target="_blank" rel="noopener">View product →</a></p>`:''}<p class="why-rule"><b>Why it fits:</b> ${esc(pr.why)}</p><p><b>Key ingredients:</b> ${pr.ingredients.map(x=>`<span class="chip">${x}</span>`).join('')}</p>${pr.whyBullets?`<p><b>Why it fits:</b></p><ul>${pr.whyBullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${pr.use?`<p><b>How to use:</b> ${esc(pr.use)}</p>`:''}${pr.steps?`<p><b>Steps:</b></p><ol>${pr.steps.map(s=>`<li><b>${esc(s.label)} —</b> ${esc(s.text)}</li>`).join('')}</ol>`:''}<p class="small">⚠ ${esc(pr.good)}</p><p class="small">Sample recommendation, as in the Figma prototype — product details, claims and prices must be verified before launch. The photo is generic stock, not a branded packshot.</p>`;
   $('productSaveBtn').onclick=()=>{ toggleSaveProduct(id); viewProduct(id); };
   $('productSaveBtn').textContent = savedProducts().includes(id) ? 'Saved ✓' : 'Save to routine';
   $('productModal').classList.remove('hidden');
@@ -1470,15 +1504,16 @@ function renderHome(){
   const checkins=skinFeelCheckinsThisWeek();
   const dayN=journeyDayNumber();
   const skinLabel=(profile.skin_type||'').charAt(0).toUpperCase()+(profile.skin_type||'').slice(1);
+  const code=profile.skn_code||sknCode();
   $('homeBody').innerHTML = `
   ${justSaved?'<div class="card" style="background:var(--lime);color:#0A0B0A;margin-bottom:18px"><b>✓ Your SKN profile is ready!</b><p style="margin:4px 0 0;color:#0A0B0A">Your unique SKN ID is below. Share it, or edit it any time.</p></div>':''}
-  <div class="page-head"><div><p class="eyebrow">${esc(dateLabel)}</p><h2 class="figma-h2">${greet},<br>${esc(first.toUpperCase())}.</h2><p class="sub">Here’s your skin plan for today.</p></div><div><p class="eyebrow">My skin profile</p><p style="font-size:28px;font-weight:900;margin:6px 0">${profileCompletionLine()}</p><button class="btn btn-lime" onclick="editProfile()">Continue my profile →</button></div></div>
+  <div class="page-head"><div><p class="eyebrow">${esc(dateLabel)}</p><h2 class="figma-h2">${greet},<br>${first?esc(first.toUpperCase())+'.':'THERE.'}</h2><p class="sub">Here’s your skin plan for today.</p></div><div><p class="eyebrow">My skin profile</p><p style="font-size:28px;font-weight:900;margin:6px 0">${profileCompletionLine()}</p><button class="btn btn-lime" onclick="editProfile()">Continue my profile →</button></div></div>
   <div class="grid3" style="margin-top:24px">
     <div class="card"><p class="eyebrow" style="margin:0">My routine</p><p style="margin-top:12px"><b>AM — Cleanser · Niacinamide · Moisturiser · SPF</b><br><span class="small">${amDone} of ${amSteps.length} complete</span></p><p><b>PM — Cleanser · Moisturiser</b><br><span class="small">Starts this evening</span></p><p><b>30-day journey</b><br><span class="small">Day ${dayN} of 30</span></p><p style="margin-bottom:0"><b>Skin-feel check-ins</b><br><span class="small">${checkins} check-in${checkins===1?'':'s'} this week</span></p></div>
-    <div class="card profile-tracker"><p class="eyebrow" style="margin:0">My skin profile</p><div style="display:flex;gap:16px;align-items:start;margin-top:12px"><p class="outline-num" style="font-size:64px">01</p><div><b style="font-size:24px">${esc(skinLabel)}</b><p class="small" style="margin:2px 0">${esc(skinDetailLine())}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${tags.length?tags.map(x=>`<span class="chip lime">${esc(x.toUpperCase())}</span>`).join(''):'<span class="chip lime">UNEVEN TONE</span><span class="chip">CONGESTION</span>'}</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-lime" onclick="editProfile()">Edit profile</button><button class="btn btn-ghost" onclick="show('myskin')">View full profile</button></div></div>
-    <div class="card"><p class="eyebrow" style="margin:0">3 products selected for you</p>${getProducts().map(pr=>`<div class="toggle-row"><div><b>${esc(pr.name)}</b><p class="small" style="margin:0">${esc(pr.price)} · ${esc(pr.type)}</p></div><button class="btn btn-ghost" style="padding:6px 12px;min-height:0;color:var(--lime)" onclick="show('recommendations')">View recommendation</button></div>`).join('')}</div>
+    <div class="card profile-tracker"><p class="eyebrow" style="margin:0">My skin profile</p><div style="display:flex;gap:16px;align-items:start;margin-top:12px"><p class="outline-num" style="font-size:64px">01</p><div><b style="font-size:24px">${esc(skinLabel)}</b><p class="small" style="margin:2px 0">${esc(skinDetailLine())}</p><p class="small" style="margin:2px 0">SKN ID: ${esc(code)}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${tags.length?tags.map(x=>`<span class="chip lime">${esc(x.toUpperCase())}</span>`).join(''):'<span class="chip lime">UNEVEN TONE</span><span class="chip">CONGESTION</span>'}</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-lime" onclick="editProfile()">Edit profile</button><button class="btn btn-ghost" onclick="show('myskin')">View full profile</button></div></div>
+    <div class="card"><p class="eyebrow" style="margin:0">${getProducts().length} products selected for you</p>${getProducts().map(pr=>`<div class="toggle-row"><div><b>${esc(pr.name)}</b><p class="small" style="margin:0">${esc(pr.price)} · ${esc(pr.type)}</p></div><button class="btn btn-ghost" style="padding:6px 12px;min-height:0;color:var(--lime)" onclick="show('recommendations')">View recommendation</button></div>`).join('')}</div>
   </div>
-  <div class="card" style="margin-top:18px"><b style="font-size:20px">How does your skin feel today?</b><div class="routine-feel" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${['Comfortable','Dry','Oily','Sensitive'].map(f=>`<button class="pill-btn ${skinFeelToday()===f?'on':''}" onclick="setSkinFeel('${f}')">${f}</button>`).join('')}${skinFeelToday()?'<span class="small" style="align-self:center">✓ Saved</span>':''}</div></div>
+  <div class="card" style="margin-top:18px"><b style="font-size:20px">How does your skin feel today?</b><div class="routine-feel" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${['Comfortable','Dry','Oily','Sensitive'].map(f=>`<button class="pill-btn ${skinFeelToday()===f?'on':''}" onclick="setSkinFeel('${f}')">${f}</button>`).join('')}${skinFeelToday()?'<span class="small" style="align-self:center">✓ Saved</span>':''}</div><label style="margin-top:16px">Notes for today <span class="small">Optional</span></label><textarea id="checkinNotes" placeholder="How did your skin feel, or anything worth remembering?" oninput="setCheckinNotes(this.value); checkinSaved=false;">${esc(checkinNotes())}</textarea><div style="display:flex;gap:10px;align-items:center;margin-top:12px"><button class="btn btn-dark" onclick="saveCheckin()">Save check-in</button>${checkinSaved?'<span class="small">✓ Check-in saved</span>':''}</div></div>
   ${routineSectionHTML()}`;
   justSaved=false;
 }
@@ -1487,14 +1522,21 @@ function renderHome(){
 function routineSectionHTML(){
   const steps=routineSteps(routinePeriod), done=routineDone();
   const wk=weekTracker(), wkDone=Object.keys(wk.done).length;
+  const stats=getProfileStats();
+  const amAll=routineSteps('am'), pmAll=routineSteps('pm');
+  const totalDone=amAll.filter(s=>done['am:'+s.n]).length+pmAll.filter(s=>done['pm:'+s.n]).length;
+  const totalSteps=amAll.length+pmAll.length;
+  const totalPct=totalSteps?Math.round(totalDone/totalSteps*100):0;
   return `
   <div id="homeRoutine" style="margin-top:28px">
   <div class="page-head"><div><p class="eyebrow">My routine</p><h2 class="figma-h2">My routine.</h2></div><p class="sub">Carefully selected for normal + oily skin and easy to follow.</p></div>
+  <div class="routine-progress" style="margin-bottom:18px"><p style="margin:0 0 8px"><b>${totalDone} of ${totalSteps} steps done today</b> <span class="small">· ${totalPct}%</span></p><div class="quiz-progress" role="progressbar" aria-valuenow="${totalPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Today's routine progress"><i style="width:${totalPct}%"></i></div></div>
   <div class="routine-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0"><button class="pill-btn ${routinePeriod==='am'?'on':''}" onclick="routinePeriod='am'; renderHome()">Morning</button><button class="pill-btn ${routinePeriod==='pm'?'on':''}" onclick="routinePeriod='pm'; renderHome()">Evening</button></div>
   <div style="display:flex;justify-content:space-between;gap:8px"><p class="eyebrow">${routinePeriod==='am'?'MORNING — 4 steps · 5 mins':'EVENING — 2 steps'}</p><span class="small">${steps.length} steps</span></div>
-  <div class="card routine-list-card">${steps.map((s,i)=>{ const key=routinePeriod+':'+s.n; const isDone=!!done[key]; return `<div class="routine-row"><div style="display:flex;gap:12px;align-items:center"><span style="width:32px;height:32px;border-radius:50%;background:var(--lime);color:#0A0B0A;display:grid;place-items:center;font-weight:900;flex-shrink:0">${i+1}</span><div><b style="${isDone?'text-decoration:line-through;opacity:.65':''}">${esc(s.n)}</b><p class="small" style="margin:0">${esc(s.sub)}</p></div><span class="chip lime" style="margin:0">${s.tag}</span></div><button class="step-check ${isDone?'done':''}" onclick="routineCheck(routinePeriod, ${i})">${isDone?'✓':''}</button></div>`; }).join('')}</div>
+  <div class="card routine-list-card">${steps.map((s,i)=>{ const key=routinePeriod+':'+s.n; const isDone=!!done[key]; return `<div class="routine-row${isDone?' done':''}"><div style="display:flex;gap:12px;align-items:center"><span style="width:32px;height:32px;border-radius:50%;background:var(--lime);color:#0A0B0A;display:grid;place-items:center;font-weight:900;flex-shrink:0">${i+1}</span><div><b class="step-name">${esc(s.n)}</b><p class="small" style="margin:0">${esc(s.sub)}</p></div><span class="chip lime" style="margin:0">${s.tag}</span></div><button class="step-check ${isDone?'done':''}" onclick="routineCheck(routinePeriod, ${i})">${isDone?'✓':''}</button></div>`; }).join('')}</div>
   <div style="margin-top:14px"><button class="btn btn-ghost" onclick="openAddProductDialog()">＋ Add a product I already use</button></div>
   <div class="amber-card" style="margin-top:18px"><b>Go slowly with glycolic acid</b><p class="sub" style="margin:4px 0 0">Use it once a week, only in the evening. If your skin tingles or gets flaky, skip it and keep things simple.</p></div>
+  <p class="small" style="margin-top:14px">${stats.percentComplete}% complete · ${stats.remainingRequired} required questions left</p>
   <div class="card" style="margin-top:18px"><b style="font-size:20px">Track your week</b><p class="sub">Check in daily to keep the habit going.</p><div class="bar" style="margin-top:12px"><i style="width:${Math.round(wkDone/7*100)}%"></i></div><p style="margin-top:8px"><b>${wkDone} of 7 days</b></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${['S','M','T','W','T','F','S'].map((d,i)=>`<button class="week-circle ${wk.done[i]?'done':''}" onclick="weekToggleDay(${i})">${d}</button>`).join('')}</div><p class="small" style="margin-top:10px">You’ve checked in ${wkDone} days this week.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lime" onclick="weekLogToday()">Log today</button><button class="btn btn-ghost" onclick="weekReset()">Reset week</button></div></div>
   ${journeySectionHTML()}
   ${remindersSectionHTML()}
@@ -1557,7 +1599,12 @@ function openDetailedReport(){
 
 function renderMySkin(){
   if(!user){ show('landing'); return; }
-  if(!profile){ show('quiz'); return; }
+  if(!profile){
+    $('myskinBody').innerHTML = `
+  <div class="page-head"><div><p class="eyebrow">Your profile</p><h2 class="figma-h2">Your current skin profile.</h2></div></div>
+  <div class="card"><b style="font-size:20px">No skin profile yet</b><p class="sub">Answer the questionnaire to build your skin profile.</p><div class="button-row" style="margin-top:16px"><button class="btn btn-lime" onclick="startQuiz()">Discover your skin</button></div></div>`;
+    return;
+  }
   const code=profile.skn_code||sknCode();
   const st=profile.skin_type||'';
   const skinLabel=st.charAt(0).toUpperCase()+st.slice(1);
@@ -1581,9 +1628,9 @@ function renderMySkin(){
   </div>
   <h3 style="margin-top:28px;font-size:22px">Ingredients to look for</h3><p class="sub">These ingredients may support the concerns in your current profile. Introduce one new active at a time and patch test first.</p><div class="grid3">${ingredients.map(([n,s,d])=>`<div class="card"><b style="font-size:18px">${esc(n)}</b><p class="small" style="margin:4px 0">${esc(s)}</p><p class="sub">${esc(d)}</p></div>`).join('')}</div>
   <div style="text-align:center;margin-top:18px"><button class="btn btn-lime" onclick="show('recommendations')">View recommended products</button></div>
+  <div class="card" style="margin-top:28px"><b style="font-size:20px">Your full profile</b><p class="small" style="margin:16px 0 0">SKIN TYPE</p><p style="margin:8px 0 0">${esc(skinLabel)||'Not specified'}</p><p class="small" style="margin:16px 0 0">SENSITIVITIES</p><p style="margin:8px 0 0">${sens.length ? esc(sens.join(' · ')) : 'None noted'}</p><p class="small" style="margin:16px 0 0">FOCUS</p><p style="margin:8px 0 0">${(profile.goals||[]).length ? esc(profile.goals.join(' · ')) : 'Not specified'}</p><p class="small" style="margin:16px 0 0">VALUES &amp; BUDGET</p><p style="margin:8px 0 0">${(profile.values||[]).length ? esc(profile.values.join(' · ')) : 'Not specified'}</p><p class="small" style="margin:16px 0 0">ENVIRONMENT</p><p style="margin:8px 0 0">${esc(profile.environment||'')}</p></div>
   <div class="card" style="margin-top:28px"><b style="font-size:20px">What’s in the report</b><p class="sub">Want more detail? Open a printable report that you can save as a PDF.</p><button class="btn btn-lime" style="margin-top:10px" onclick="openDetailedReport()">Open printable report</button></div>
-  <p class="small" style="text-align:center;margin-top:20px">SKN-ID provides general cosmetic skincare guidance, not medical diagnosis. See a dermatologist for persistent or concerning symptoms.</p>
-  <div style="text-align:center"><button class="btn btn-ghost" onclick="goReport()">View SKN Report →</button></div>`;
+  <p class="small" style="text-align:center;margin-top:20px">SKN-ID provides general cosmetic skincare guidance, not medical diagnosis. See a dermatologist for persistent or concerning symptoms.</p>`;
 }
 
 function renderRecommendations(filter){
@@ -1595,10 +1642,11 @@ function renderRecommendations(filter){
   $('recBody').innerHTML = `
   <div class="page-head"><div><p class="eyebrow">Recommendations</p><h2 class="figma-h2">Recommendations.</h2></div><p class="sub">Products picked for your skin profile, your sensitivities and your budget.</p></div>
   <div class="olive-strip" style="margin-top:22px"><b>⚠ Sample recommendations for this prototype</b><p class="sub" style="margin:4px 0 0">Product details, claims, links and cautions must be verified by experts before launch.</p></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0"><span class="small">Show:</span>${[['all','All 3'],['am','AM'],['pm','PM']].map(([f,l])=>`<button class="pill-btn ${recFilter===f?'on':''}" onclick="renderRecommendations('${f}')">${l}</button>`).join('')}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0"><span class="small">Show:</span>${[['all','All '+getProducts().length],['am','AM'],['pm','PM']].map(([f,l])=>`<button class="pill-btn ${recFilter===f?'on':''}" onclick="renderRecommendations('${f}')">${l}</button>`).join('')}</div>
   <p class="sub">These are routine steps, not three alternatives. Use the serum, moisturiser and sunscreen in the order shown. If we suggest alternatives, they’ll be clearly labelled “choose one”.</p>
-  <div style="display:grid;gap:32px">${list.map((pr,i)=>`<div class="card rec-card" style="padding:0"><div class="rec-img-wrap"><img class="rec-img" src="${pr.img}" alt="${esc(pr.name)}" onclick="viewProduct('${pr.id}')" style="cursor:pointer"><span class="rec-badge">0${i+1}</span></div><div class="product-info"><div class="product-meta" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="chip lime">${pr.am&&pr.pm?'AM + PM':pr.am?'AM only':'PM only'}</span><span class="small">${esc(pr.type)}</span></div><p class="eyebrow" style="margin-top:14px">${esc(pr.brand)}</p><h3 style="text-transform:none;margin:6px 0;cursor:pointer" onclick="viewProduct('${pr.id}')">${esc(pr.name)}</h3><b style="font-size:18px">${esc(pr.price)}</b><p class="why-rule" style="margin-top:16px"><span class="small" style="letter-spacing:.12em">WHY IT FITS</span><br>${esc(pr.why)}</p><p><span class="small" style="letter-spacing:.12em">KEY INGREDIENTS</span><br>${pr.ingredients.map(x=>`<span class="chip">${x}</span>`).join('')}</p><p><b>⚠ Good to know:</b> <span class="small">${esc(pr.good)}</span></p><div class="product-actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-lime" onclick="${pr.buying_url?`window.open('${esc(pr.buying_url)}','_blank','noopener')`:`viewProduct('${pr.id}')`}">View product</button><button class="btn btn-ghost" onclick="toggleSaveProduct('${pr.id}')">${savedProducts().includes(pr.id)?'✓ Saved to your routine':'＋ Save to routine'}</button></div></div></div>`).join('') || '<p class="small">No products match this filter.</p>'}</div>
-  <p class="small" style="text-align:center;margin-top:20px">This routine is based on your answers. Your dermatologist can adapt it to your environment.</p>`;
+  <div style="display:grid;gap:32px">${list.map((pr,i)=>`<div class="card rec-card" style="padding:0"><div class="rec-img-wrap"><img class="rec-img" src="${pr.img}" alt="${esc(pr.name)}" onclick="viewProduct('${pr.id}')" style="cursor:pointer"><span class="rec-badge">0${i+1}</span></div><div class="product-info"><div class="product-meta" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="chip lime">${pr.am&&pr.pm?'AM + PM':pr.am?'AM only':'PM only'}</span><span class="small">${esc(pr.type)}</span></div><p class="eyebrow" style="margin-top:14px">${esc(pr.brand)}</p><h3 style="text-transform:none;margin:6px 0;cursor:pointer" onclick="viewProduct('${pr.id}')">${esc(pr.name)}</h3><b style="font-size:18px">${esc(pr.price)}</b><p class="why-rule" style="margin-top:16px"><span class="small" style="letter-spacing:.12em">WHY IT FITS</span><br>${esc(pr.why)}</p>${pr.ingredients.length?`<p><span class="small" style="letter-spacing:.12em">KEY INGREDIENTS</span><br>${pr.ingredients.map(x=>`<span class="chip">${x}</span>`).join('')}</p>`:''}${pr.use?`<p><b>How to use:</b> ${esc(pr.use)}</p>`:''}<p><b>⚠ Good to know:</b> <span class="small">${esc(pr.good)}</span></p><div class="product-actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-lime" onclick="${pr.buying_url?`window.open('${esc(pr.buying_url)}','_blank','noopener')`:`viewProduct('${pr.id}')`}">View product</button><button class="btn btn-ghost" onclick="toggleSaveProduct('${pr.id}')">${savedProducts().includes(pr.id)?'✓ Saved to your routine':'＋ Save to routine'}</button></div></div></div>`).join('') || '<p class="small">No products match this filter.</p>'}</div>
+  <p class="small" style="text-align:center;margin-top:20px">This routine is based on your answers. Your dermatologist can adapt it to your environment.</p>
+  <div style="text-align:center"><button class="btn btn-ghost" onclick="show('home')">Back to Home</button></div>`;
 }
 
 function weekToggleDay(i){ const st=weekTracker(); if(st.done[i]) delete st.done[i]; else st.done[i]=true; save('skn_week_tracker', st); renderRoutine(); }
