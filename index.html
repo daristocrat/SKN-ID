@@ -19,12 +19,14 @@ a{color:var(--ink)}
 header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);height:86px}
 header .wrap{max-width:min(1380px,calc(100% - 40px))}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;flex-wrap:wrap;height:100%}
-.logo{display:flex;gap:6px;align-items:center;font-weight:900;font-size:21px;text-decoration:none;cursor:pointer;color:var(--ink);letter-spacing:-1px;font-family:'Archivo Black',sans-serif}
-.logo .dot{color:var(--lime)}
+.logo{display:flex;align-items:center;font-weight:900;font-size:21px;text-decoration:none;cursor:pointer;color:var(--ink);letter-spacing:-1px;font-family:'Archivo Black',sans-serif}
+.logo span+span{margin-left:5px}
+.logo b{color:var(--lime);font-size:12px;margin:0 0 14px 4px}
 .tabs{display:flex;flex:1;justify-content:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px;max-width:100%}
 .tab{border:none;background:transparent;border-radius:999px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:14px;color:#aaafa7;white-space:nowrap}
 .tab.on{background:#2a2e2a;color:#F0EFE7;font-weight:700}
 .header-actions{display:flex;align-items:center;gap:10px}
+.signin{color:var(--ink);font-weight:700;font-size:15px;padding:10px;background:transparent;border:none;cursor:pointer;font-family:inherit}
 .avatar-btn{width:40px;height:40px;border-radius:50%;background:var(--lime);color:#0A0B0A;border:none;font-weight:900;font-size:14px;cursor:pointer;display:grid;place-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:48px;font-weight:800;cursor:pointer;box-shadow:none;font-family:'Manrope',sans-serif}
 .btn-primary{background:var(--lime);color:#0A0B0A;border-color:var(--lime)}
@@ -41,6 +43,8 @@ section{padding:60px 0}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--lime)}
 h1{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,6.7vw,96px);line-height:.92;letter-spacing:-.045em;margin:18px 0;color:var(--ink);text-transform:uppercase;font-weight:900}
 h1 .lime{color:var(--lime)}
+h1 em{color:var(--lime);font-style:normal}
+.text-link{color:var(--ink);font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:11px 0;background:transparent;border-top:none;border-left:none;border-right:none;cursor:pointer;font-family:inherit}
 h2{font-family:'Archivo Black',sans-serif;font-size:clamp(35px,4vw,58px);letter-spacing:-.045em;line-height:.98;margin:0 0 10px;color:var(--ink);text-transform:uppercase;font-weight:900}
 h2 .lime{color:var(--lime)}
 .sub{color:var(--mut);font-size:18px}
@@ -66,26 +70,44 @@ body:not(.dark) .idcard p{color:#9AA09A}
 .small{font-size:14px;color:var(--mut)}
 .hidden{display:none!important}
 .post{border-top:1px solid var(--line);padding:14px 0}.post:first-child{border-top:0}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:start;min-height:720px}
-.hero-visual-wrap{position:relative;padding:16px 0 40px 20px}
-.hero-arch-back{position:absolute;right:0;bottom:10px;width:78%;height:78%;background:var(--lime);border-radius:270px 270px 24px 24px;opacity:.9;transform:rotate(2deg)}
-.hero-arch{position:relative;width:100%;height:560px;object-fit:cover;border-radius:270px 270px 24px 24px;border:1px solid var(--line);display:block}
-.preview-card{position:absolute;left:0;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;max-width:240px}
-.preview-card b{font-size:22px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;min-height:720px}
+.hero-visual{min-height:560px;position:relative;display:grid;place-items:center}
+.hero-visual::before{content:'';position:absolute;inset:7% 5%;border-radius:48% 48% 12% 12%;background:var(--lime);transform:rotate(3deg)}
+.hero-visual img{position:relative;z-index:2;width:78%;height:490px;object-fit:cover;object-position:center;border-radius:45% 45% var(--radius-md) var(--radius-md)}
+.hero-orbit{position:absolute;border:1px solid #5d761f;border-radius:50%;z-index:3;pointer-events:none}
+.orbit-one{width:112%;height:42%;transform:rotate(-16deg)}
+.orbit-two{width:45%;height:106%;transform:rotate(48deg)}
 .badge-match{position:absolute;top:28px;right:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-weight:800;font-size:14px}
 .badge-match span{color:var(--lime)}
 body:not(.dark) .badge-match span{color:#5a7a00}
-.assurances{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:15px;color:var(--mut)}
-.assurances span:before{content:"✓ ";color:var(--lime);font-weight:900}
-body:not(.dark) .assurances span:before{color:#5a7a00}
+.assurances{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px;font-size:13px;font-weight:700;color:var(--mut)}
+.assurances span{display:flex;gap:7px;align-items:center}
+.assurances svg{color:var(--lime);flex-shrink:0}
+body:not(.dark) .assurances svg{color:#5a7a00}
+/* Figma Make landing — How it works + value section (verbatim from Make) */
+.how-section{padding-block:120px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:55px;gap:40px}
+.section-heading>p{color:var(--mut);line-height:1.7;max-width:420px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card{min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:28px;position:relative}
+.step-card:hover{transform:translateY(-7px);border-color:var(--lime)}
+.step-number{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--lime);border-radius:50%;color:var(--lime);font-family:'Archivo Black',sans-serif;font-size:22px}
 .step-num{font-size:30px;font-weight:900;color:var(--lime);line-height:1}
 body:not(.dark) .step-num{color:#5a7a00}
-.why-band{background:var(--lime);color:#0A0B0A;border-radius:30px;padding:56px 48px}
-.why-band h2,.why-band p,.why-band b{color:#0A0B0A}
-.why-band .sub{color:#1c1f16}
-.why-band .btn-dark{background:#0A0B0A;color:#F0EFE7;border-color:#0A0B0A}
-.why-band .check{margin:8px 0;color:#0B0D0A}
-.why-band .check:before{content:"✓ ";font-weight:900}
+.step-card h3{font-size:19px;margin:84px 0 12px;text-transform:none}
+.step-card p{color:var(--mut);font-size:14px;line-height:1.65}
+.value-section{width:100vw;margin-left:calc(50% - 50vw);background:var(--lime);color:#0A0B0A;padding-block:100px}
+.value-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px}
+.value-art{min-height:500px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #0A0B0A}
+.value-art span,.value-art b,.value-art i{font-family:'Archivo Black',sans-serif;font-style:normal;line-height:.9}
+.value-art span{font-size:70px}
+.value-art b{font-size:96px;-webkit-text-stroke:2px #0A0B0A;color:transparent}
+.value-art i{background:#0A0B0A;color:var(--lime);padding:12px 20px;transform:rotate(5deg);font-size:34px}
+.value-copy>p{line-height:1.7;margin:25px 0;max-width:520px;color:#0A0B0A}
+.value-copy ul{margin:30px 0;padding:0;list-style:none;display:grid;gap:16px}
+.value-copy li{display:flex;gap:12px;align-items:center;font-weight:700;color:#0A0B0A}
+.value-copy li svg{flex-shrink:0}
+.value-section .btn-dark{background:#0A0B0A;color:#F0EFE7;border-color:#0A0B0A}
 #authForm label{display:inline-block;background:var(--lime);color:#0B0D0A;border-radius:8px;padding:4px 10px;margin-top:12px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
@@ -93,7 +115,12 @@ body:not(.dark) .step-num{color:#5a7a00}
 .bar>i{display:block;height:100%;background:var(--lime)}
 .bigcode{font-size:clamp(34px,6vw,52px);letter-spacing:.06em;font-weight:900;margin:8px 0;line-height:1.1}
 .stat{font-size:34px;font-weight:900;margin:0}
-footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mut)}
+footer{background:var(--ink-soft);border-top:1px solid var(--line)}
+.footer-inner{min-height:112px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px}
+.footer-inner>span{color:var(--mut);font-size:13px;text-align:right}
+.footer-inner nav{display:flex;justify-content:center;gap:24px}
+.footer-inner nav button{background:transparent;border:none;padding:0;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.footer-inner nav button:hover{color:var(--ink)}
 
 .quiz-card{background:#ffffff;color:#0A0B0A;border-radius:24px;padding:32px;max-width:640px;margin:0 auto}
 .quiz-card h2,.quiz-card p,.quiz-card label,.quiz-card b{color:#0A0B0A}
@@ -143,7 +170,6 @@ body:not(.dark) .danger{color:#b00020 !important}
 .amber-card{background:#33270f;border:1px solid #5a4a1a;border-radius:16px;padding:20px;color:var(--ink)}
 .olive-strip{background:#2b2412;border:1px solid #4a3d1a;border-radius:16px;padding:20px}
 .brand-row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;color:var(--mut);letter-spacing:.15em;font-size:13px;font-weight:800;padding:20px 0 0}
-.step-icon{width:48px;height:48px;border-radius:50%;background:var(--lime);color:#0A0B0A;display:grid;place-items:center;font-weight:900;flex-shrink:0}
 .thumb{width:90px;height:130px;object-fit:cover;border-radius:12px}
 .quiz-progress{height:5px;border:none;border-radius:999px;background:#2a2e2a;overflow:hidden}
 .quiz-progress>i{display:block;height:100%;background:#C8FF38}
@@ -187,18 +213,29 @@ h1{font-size:clamp(40px,13vw,64px)}
 h2,.figma-h2{font-size:clamp(30px,9vw,36px)}
 .hero-grid{min-height:auto;grid-template-columns:1fr;gap:30px}
 #view-landing section:first-child{padding-block:52px 42px}
-#how-it-works{padding-block:76px}
-#view-landing section:last-child{padding-block:70px}
+.how-section{padding-block:76px}
+.section-heading{display:block;margin-bottom:34px}
+.section-heading>p{margin-top:18px}
+.steps-grid{grid-template-columns:1fr}
+.step-card{min-height:auto;padding:22px}
+.step-card h3{margin-top:44px}
+.value-section{padding-block:70px}
+.value-grid{grid-template-columns:1fr;gap:48px}
+.value-art{width:100%;min-height:330px;margin-inline:auto}
+.value-art span{font-size:44px}
+.value-art b{font-size:60px}
+.value-art i{padding:10px 16px;font-size:22px}
 .hero-grid .sub{margin-block:22px;font-size:15px;line-height:1.65}
 .button-row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-top:18px}
 .hero-grid .button-row .btn{width:100%}
-.why-band .btn{width:100%}
+.value-copy .btn{width:100%}
 .assurances{display:grid;gap:12px;margin-top:28px}
-.hero-visual-wrap{min-height:390px;margin-top:8px}
-.hero-arch{height:340px}
-.footer-inner{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
-.footer-inner>span:last-child{display:flex;justify-content:start;flex-wrap:wrap;gap:14px 22px}
-.footer-inner>span:nth-child(2){text-align:left}
+.hero-visual{min-height:390px;margin-top:8px}
+.hero-visual img{width:82%;height:340px}
+.orbit-one{width:105%}
+.footer-inner{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding-block:36px}
+.footer-inner nav{justify-content:start;flex-wrap:wrap;gap:14px 22px}
+.footer-inner>span{text-align:left}
 #view-quiz section{padding-block:22px 126px}
 .question-top{gap:16px}
 .quiz-grid{grid-template-columns:1fr;gap:20px;padding-top:24px}
@@ -275,14 +312,19 @@ h1{font-size:clamp(58px,9vw,78px)}
 h2,.figma-h2{font-size:clamp(38px,6vw,50px)}
 #view-landing section:first-child{padding-top:64px}
 .hero-grid>div:first-child{max-width:720px}
-.hero-grid .button-row .btn,.why-band .btn{width:auto}
+.hero-grid .button-row .btn,.value-copy .btn{width:auto}
 .assurances{display:flex;gap:24px}
-.hero-visual-wrap{min-height:540px}
-.hero-arch{height:460px}
-#how-it-works .card{padding:24px 20px}
+.hero-visual{min-height:540px}
+.hero-visual img{width:68%;height:460px}
+.step-card{padding:24px 20px}
+.step-card h3{margin-top:52px}
+.value-art{max-width:600px;min-height:460px}
+.value-art span{font-size:62px}
+.value-art b{font-size:84px}
+.value-art i{font-size:30px}
 .footer-inner{grid-template-columns:auto 1fr}
-.footer-inner>span:last-child{justify-content:end}
-.footer-inner>span:nth-child(2){grid-column:1/-1}
+.footer-inner nav{justify-content:end}
+.footer-inner>span{grid-column:1/-1}
 #view-quiz section{padding-top:30px}
 .question-panel{max-width:760px;margin-inline:auto}
 .question-panel .figma-h2{font-size:clamp(27px,4vw,34px)}
@@ -340,14 +382,18 @@ h1{font-size:clamp(64px,6.7vw,96px)}
 h2,.figma-h2{font-size:clamp(42px,4vw,58px)}
 .hero-grid{min-height:720px;grid-template-columns:1.08fr .92fr;gap:40px}
 #view-landing section:first-child{padding-block:55px 80px}
-.hero-visual-wrap{min-height:560px;margin-top:0}
-.hero-arch{height:490px}
-#how-it-works{padding-block:120px}
+.hero-visual{min-height:560px;margin-top:0}
+.hero-visual img{width:78%;height:490px}
+.how-section{padding-block:120px}
+.section-heading{display:flex;margin-bottom:55px}
+.section-heading>p{margin-top:0}
 .page-head{margin-bottom:55px}
-#view-landing section:last-child{padding-block:100px}
+.value-section{padding-block:100px}
+.value-grid{grid-template-columns:1fr 1fr;gap:90px}
+.value-art{min-height:500px}
 .footer-inner{grid-template-columns:1fr auto 1fr}
-.footer-inner>span:nth-child(2){grid-column:auto;text-align:center}
-.footer-inner>span:last-child{justify-content:flex-end}
+.footer-inner nav{justify-content:center}
+.footer-inner>span{grid-column:auto;text-align:right}
 .quiz-grid{grid-template-columns:.48fr 1.52fr;gap:56px;padding-top:36px}
 .question-aside{display:block}
 .question-panel{margin-inline:0}
@@ -369,49 +415,32 @@ main section{padding-block:72px 120px}
 .outline-num-black{font-size:200px}
 }
 </style></head><body class="dark">
-<header><div class="wrap nav"><a class="logo" onclick="show('landing')">SKN&nbsp;ID<span class="dot">●</span></a>
+<header><div class="wrap nav"><a class="logo" onclick="show('landing')"><span>SKN</span><span>ID</span><b>•</b></a>
 <nav class="tabs" id="appTabs">
 <button class="tab" data-v="home" onclick="show('home')">Home</button>
 <button class="tab" data-v="myskin" onclick="show('myskin')">My Skin</button>
 <button class="tab" data-v="recommendations" onclick="show('recommendations')">Recommendations</button>
 <button class="tab" data-v="profile" onclick="show('profile')">Account</button>
-</nav><div class="header-actions"><button class="btn btn-ghost signin" id="signInTextBtn" style="border:none" onclick="goSignin()">Sign in</button><button class="btn btn-lime" id="authBtn" onclick="signOutOrIn()">Get started</button><button class="avatar-btn hidden" id="avatarBtn" onclick="show('profile')" title="Open account">?</button></div><button class="menu-button" id="menuBtn" onclick="toggleMobileNav()" aria-label="Open menu">☰</button></div><nav class="mobile-nav hidden" id="mobileNav" aria-label="Mobile navigation"></nav></header>
+</nav><div class="header-actions"><button class="signin" id="signInTextBtn" onclick="goSignin()">Sign in</button><button class="btn btn-lime" id="authBtn" onclick="signOutOrIn()">Get started</button><button class="avatar-btn hidden" id="avatarBtn" onclick="show('profile')" title="Open account">?</button></div><button class="menu-button" id="menuBtn" onclick="toggleMobileNav()" aria-label="Open menu">☰</button></div><nav class="mobile-nav hidden" id="mobileNav" aria-label="Mobile navigation"></nav></header>
 <main class="wrap">
 
 <!-- LANDING / SIGN-IN — Figma design: black + lime, uppercase display type -->
 <div id="view-landing"><section>
-<div class="hero-grid"><div>
-<h1>KNOW YOUR SKIN<br><span class="lime">OWN</span> YOUR ROUTINE</h1>
-<p class="sub">Your skin changes. Your routine should keep up.</p><div class="button-row"><button class="btn btn-lime" onclick="startQuizOrSignin()">Discover your skin →</button><button class="btn btn-ghost" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">See how it works ↓</button></div>
-<div class="card" id="signinCard" style="margin-top:48px">
-<label><input type="checkbox" id="consent1" style="width:auto"> I agree to receive emails about my SKN ID, including my report, updates and important notifications. (required)</label>
-<label><input type="checkbox" id="consent2" style="width:auto"> Send me updates about how SKN ID is evolving, including new features and early access. (optional)</label>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-<button class="btn btn-lime" id="googleBtn" disabled>Continue with Google →</button>
-<button class="btn btn-ghost" id="emailBtn" disabled>Continue with Email</button></div>
-<p class="small" id="authNote">Tick the required consent box to enable sign-in.</p>
-<div id="authForm" class="hidden"><label>Your name</label><input id="authName" placeholder="e.g. Prince"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"><button class="btn btn-dark" style="margin-top:12px" onclick="doSignIn()">Create / open my SKN ID</button><p class="small">Local preview account (used only while Supabase Auth is not connected). With Supabase connected, use Google or Email OTP above instead.</p></div>
-<div id="signedInPanel" class="hidden"><p><b>Signed in as <span id="signedInEmail"></span></b></p><p class="small">Your session is remembered on this device. Go to your profile, sign out, or delete your account below.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" onclick="show('profile')">Go to my profile</button><button class="btn btn-ghost" onclick="showSignoutPopup()">Sign out</button><button class="btn btn-ghost" onclick="showDeletePanel()">Delete account</button></div></div>
-<div id="otpSection" class="hidden"><label>Email for OTP</label><input id="otpEmail" type="email" placeholder="you@example.com"><button class="btn btn-dark" style="margin-top:10px" onclick="sendOtp()">Send OTP code</button><div id="otpStep" class="hidden"><label>Enter the 8-digit code sent to your email</label><input id="otpCode" inputmode="numeric" placeholder="12345678"><button class="btn btn-dark" style="margin-top:10px" onclick="verifyOtp()">Verify and sign in</button></div><p class="small" id="otpMsg"></p></div>
+<div class="hero-grid"><div class="hero-copy">
+<h1>KNOW YOUR<br>SKIN <em>OWN</em><br>YOUR ROUTINE</h1>
+<p class="sub">Answer a few questions about how your skin feels, what you use and what you want to spend. Get a short routine with products available in India.</p><div class="button-row"><button class="btn btn-lime" onclick="startQuizOrSignin()">Discover your skin</button><button class="text-link" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See how it works</button></div>
+<div class="assurances"><span><svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Takes 3 minutes</span><span><svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Private by design</span><span><svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>No diagnosis</span></div>
 </div>
-<div class="assurances"><span>Takes 3 minutes</span><span>Private by design</span><span>No diagnosis</span></div>
-<p class="small" style="margin-top:14px">Your answers stay private.</p>
-</div>
-<div class="hero-visual-wrap"><div class="hero-arch-back"></div><img class="hero-arch" src="https://images.unsplash.com/photo-1777450793530-99a0e7b7fc53?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="A minimal skincare serum bottle"><div class="preview-card"><p class="small" style="margin:0;letter-spacing:.12em;font-weight:800">SKIN ID 001 // LATEST PROFILE</p><b>Combination</b><div style="margin-top:10px"><span class="chip lime">DEHYDRATED</span><span class="chip">REACTIVE</span></div><div style="margin-top:12px"><b style="font-size:24px">94%</b> <span class="small">SKIN PROFILE MATCH</span></div><p class="small" style="margin:10px 0 0;letter-spacing:.12em;font-weight:800">MINIMALIST · RE'EQUIL · DECONSTRUCT</p></div></div>
+<div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img src="https://images.unsplash.com/photo-1777450793530-99a0e7b7fc53?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="A minimal skincare serum bottle"></div>
 </div>
 </section>
-<section id="how-it-works"><p class="eyebrow">FROM QUESTIONS TO A SIMPLE ROUTINE</p><h2>FROM QUESTIONS TO A SIMPLE ROUTINE</h2>
-<div class="grid3" style="margin-top:22px">
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:start"><p class="step-num">01</p><span class="step-icon">→</span></div><h3 style="text-transform:none;font-size:22px;margin:10px 0 6px">Tell us about your skin</h3><p class="sub">Answer 20 short questions about your skin, your habits and your life, in about three minutes.</p></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:start"><p class="step-num">02</p><span class="step-icon">→</span></div><h3 style="text-transform:none;font-size:22px;margin:10px 0 6px">Read your skin profile</h3><p class="sub">See your skin type, your top concerns and your sensitivity in plain language.</p></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:start"><p class="step-num">03</p><span class="step-icon">→</span></div><h3 style="text-transform:none;font-size:22px;margin:10px 0 6px">Start a manageable routine</h3><p class="sub">Follow a short morning and evening routine, and check in on progress.</p></div>
+<section class="how-section" id="how"><div class="section-heading"><h2>FROM QUESTIONS TO<br>A SIMPLE ROUTINE</h2><p>Tell us what your skin is like now. We will turn your answers into a clear profile and a manageable product shortlist.</p></div>
+<div class="steps-grid">
+<article class="step-card"><span class="step-number">01</span><h3>Tell us about your skin</h3><p>Share how your skin feels, any known sensitivities, the products you use and your budget.</p></article>
+<article class="step-card"><span class="step-number">02</span><h3>Read your skin profile</h3><p>See a concise summary of your skin characteristics, concerns and practical priorities.</p></article>
+<article class="step-card"><span class="step-number">03</span><h3>Start a manageable routine</h3><p>Review a small product shortlist, see where each item fits and track how your skin feels.</p></article>
 </div></section>
-<section><div class="why-band"><p class="eyebrow" style="color:#0A0B0A">WHY THIS? NOT THAT.</p><p style="font-size:clamp(32px,4vw,52px);font-weight:900;line-height:1;text-transform:uppercase;margin:0">SEE WHY EACH PRODUCT WAS CHOSEN</p><p class="sub" style="margin-top:12px">Each recommendation refers to your skin profile, budget and preferences. You will also see how to use it and any relevant cautions.</p>
-<div style="margin-top:24px">
-<p class="check">A small shortlist based on your answers</p>
-<p class="check">Prices shown in Indian rupees</p>
-<p class="check">Plain-language reasons and cautions</p>
-</div><button class="btn" style="margin-top:24px;background:#F0EFE7;color:#0A0B0A;border-color:#F0EFE7" onclick="startQuizOrSignin()">Build my profile →</button></div></section>
+<section class="value-section"><div class="wrap value-grid"><div class="value-art"><span>WHY</span><b>THIS?</b><i>NOT THAT.</i></div><div class="value-copy"><h2>SEE WHY EACH PRODUCT WAS CHOSEN</h2><p>Each recommendation refers to your skin profile, budget and preferences. You will also see how to use it and any relevant cautions.</p><ul><li><svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>A small shortlist based on your answers</li><li><svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Prices shown in Indian rupees</li><li><svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Plain-language reasons and cautions</li></ul><button class="btn btn-dark" onclick="startQuizOrSignin()">Build my profile</button></div></div></section>
 </div>
 
 <!-- DASHBOARD: same SKN profile overview, but WITHOUT Account details and WITHOUT Sign out/Delete -->
@@ -453,11 +482,23 @@ main section{padding-block:72px 120px}
 
 <div id="view-admin" class="hidden"><section><div id="adminBody"></div></section></div>
 </main>
+<div id="authModal" class="modal hidden"><div class="card" id="signinCard">
+<div style="display:flex;justify-content:flex-end"><button class="btn btn-ghost" style="min-height:0;padding:6px 12px" onclick="hideAuthModal()">Close</button></div>
+<label><input type="checkbox" id="consent1" style="width:auto"> I agree to receive emails about my SKN ID, including my report, updates and important notifications. (required)</label>
+<label><input type="checkbox" id="consent2" style="width:auto"> Send me updates about how SKN ID is evolving, including new features and early access. (optional)</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button class="btn btn-lime" id="googleBtn" disabled>Continue with Google →</button>
+<button class="btn btn-ghost" id="emailBtn" disabled>Continue with Email</button></div>
+<p class="small" id="authNote">Tick the required consent box to enable sign-in.</p>
+<div id="authForm" class="hidden"><label>Your name</label><input id="authName" placeholder="e.g. Prince"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"><button class="btn btn-dark" style="margin-top:12px" onclick="doSignIn()">Create / open my SKN ID</button><p class="small">Local preview account (used only while Supabase Auth is not connected). With Supabase connected, use Google or Email OTP above instead.</p></div>
+<div id="signedInPanel" class="hidden"><p><b>Signed in as <span id="signedInEmail"></span></b></p><p class="small">Your session is remembered on this device. Go to your profile, sign out, or delete your account below.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" onclick="show('profile')">Go to my profile</button><button class="btn btn-ghost" onclick="showSignoutPopup()">Sign out</button><button class="btn btn-ghost" onclick="showDeletePanel()">Delete account</button></div></div>
+<div id="otpSection" class="hidden"><label>Email for OTP</label><input id="otpEmail" type="email" placeholder="you@example.com"><button class="btn btn-dark" style="margin-top:10px" onclick="sendOtp()">Send OTP code</button><div id="otpStep" class="hidden"><label>Enter the 8-digit code sent to your email</label><input id="otpCode" inputmode="numeric" placeholder="12345678"><button class="btn btn-dark" style="margin-top:10px" onclick="verifyOtp()">Verify and sign in</button></div><p class="small" id="otpMsg"></p></div>
+</div></div>
 <div id="signoutModal" class="modal hidden"><div class="card"><h2>Sign out?</h2><p>Are you sure you want to sign out of SKN ID?</p><div class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" onclick="confirmSignOut()">Yes, sign out</button><button class="btn btn-ghost" onclick="hideSignoutModal()">Cancel</button></div></div></div>
 <div id="productModal" class="modal hidden"><div class="card"><h2 id="productTitle"></h2><p id="productBody"></p><div class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-dark" id="productSaveBtn">Save to routine</button><button class="btn btn-ghost" onclick="$('productModal').classList.add('hidden')">Close</button></div></div></div>
 <div id="genericModal" class="modal hidden"><div class="card"><h2 id="genericTitle"></h2><div id="genericBody"></div><div id="genericFooter" class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"></div></div></div>
 <div id="deleteModal" class="modal hidden"><div class="card"><h2>Delete my account?</h2><p>Are you sure? This archives your profile and login history to the deleted accounts table, then deletes your profile, login history and all local SKN data, and signs you out. This cannot be undone from the site.</p><p class="small">Verification required: type your email exactly, and type DELETE, to confirm.</p><label>Your email</label><input id="delEmail" placeholder="you@example.com"><label>Type DELETE</label><input id="delConfirm" placeholder="DELETE"><label>Reason (optional)</label><input id="delReason" placeholder="Optional"><div class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" style="margin-top:10px" onclick="confirmDeleteAccount()">Permanently delete my account</button><button class="btn btn-ghost" style="margin-top:10px" onclick="hideDeletePanel()">Cancel</button></div><p class="small" id="delMsg"></p><p class="small">Note: your app data is deleted here. Your Supabase Auth login record itself can only be deleted with a server-side (service-role) step — after this, delete the user in Supabase Dashboard &gt; Authentication &gt; Users, or ask for that server step next.</p></div></div>
-<footer class="wrap"><div class="footer-inner"><b>SKN ID ●</b><span class="small">Skincare guidance that makes sense.</span><span><button class="btn btn-ghost" style="padding:6px 12px;min-height:0" onclick="showPrivacyDialog()">Privacy</button> <button class="btn btn-ghost" style="padding:6px 12px;min-height:0" onclick="showTermsDialog()">Terms</button> <button class="btn btn-ghost" style="padding:6px 12px;min-height:0" onclick="showSupportDialog()">Support</button> <button class="btn btn-ghost hidden" id="adminFooterBtn" style="padding:6px 12px;min-height:0" onclick="show('admin')">Admin</button></span></div><p class="small" style="text-align:center;margin-top:16px">© 2026 SKN-ID · India</p><p class="small" style="text-align:center">SKN-ID provides general cosmetic skincare guidance, not medical diagnosis. See a dermatologist for persistent or concerning symptoms.</p></footer>
+<footer class="wrap"><div class="footer-inner"><a class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>SKN</span><span>ID</span><b>•</b></a><nav aria-label="Footer navigation"><button onclick="showPrivacyDialog()">Privacy</button><button onclick="showTermsDialog()">Terms</button><button onclick="showSupportDialog()">Support</button><button class="hidden" id="adminFooterBtn" onclick="show('admin')">Admin</button></nav><span>© 2026 SKN-ID · India</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -1015,10 +1056,12 @@ function copyCode(btn){
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done).catch(done); } else done();
 }
 function userInitials(){ return (user?.name||user?.email||'S').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(); }
+function showAuthModal(){ const m=$('authModal'); if(m) m.classList.remove('hidden'); }
+function hideAuthModal(){ const m=$('authModal'); if(m) m.classList.add('hidden'); }
 function goSignin(){
   show('landing');
   if($('authNote')) $('authNote').textContent='Sign in with Google or Email OTP to open your dashboard.';
-  const el=$('signinCard'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  showAuthModal();
 }
 function goReport(){ if(user){ show('report'); } else { goSignin(); } }
 let currentView='landing';
@@ -1043,6 +1086,7 @@ function renderHeader(){
   const afb=$('adminFooterBtn'); if(afb) afb.classList.toggle('hidden', !isAdmin);
 }
 function show(v){
+ hideAuthModal();
  // Old Dashboard route now maps to Figma views: Home if profile exists, Quiz if signed in without one, Landing if signed out.
  if(v==='dashboard'){ v = !user ? 'landing' : (profile ? 'home' : 'quiz'); }
  // My Routine lives inside Home in the Make design: open Home and scroll to it.
@@ -1339,7 +1383,7 @@ async function finishQuestionnaire(){
     save('skn_questionnaire_pending_profile', derived);
     show('landing');
     if($('authNote')) $('authNote').textContent='Sign in to save your profile — your questionnaire answers are saved on this device.';
-    const el=$('signinCard'); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),50);
+    setTimeout(showAuthModal,50);
   }
 }
 
